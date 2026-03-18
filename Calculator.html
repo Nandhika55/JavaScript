@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #eef2f7;
+        }
+
+        .calculator {
+            display: inline-block;
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 220px;
+            height: 40px;
+            font-size: 20px;
+            margin-bottom: 10px;
+            text-align: right;
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+
+            background-color: #ffffff; /* light display */
+            color: black;
+        }
+
+        button {
+            width: 50px;
+            height: 50px;
+            font-size: 18px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .num { background-color: #4CAF50; color: white; }
+        .op { background-color: #ff9800; color: white; }
+        .clear { background-color: red; color: white; }
+        .equal { background-color: blue; color: white; }
+    </style>
+</head>
+<body>
+
+    <h2>Simple Calculator</h2>
+
+    <div class="calculator">
+        <input type="text" id="display" disabled><br>
+
+        <button class="num" onclick="press('7')">7</button>
+        <button class="num" onclick="press('8')">8</button>
+        <button class="num" onclick="press('9')">9</button>
+        <button class="op" onclick="press('/')">/</button><br>
+
+        <button class="num" onclick="press('4')">4</button>
+        <button class="num" onclick="press('5')">5</button>
+        <button class="num" onclick="press('6')">6</button>
+        <button class="op" onclick="press('*')">*</button><br>
+
+        <button class="num" onclick="press('1')">1</button>
+        <button class="num" onclick="press('2')">2</button>
+        <button class="num" onclick="press('3')">3</button>
+        <button class="op" onclick="press('-')">-</button><br>
+
+        <button class="num" onclick="press('0')">0</button>
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button class="op" onclick="press('+')">+</button>
+    </div>
+
+    <script>
+        function press(value) {
+            document.getElementById("display").value += value;
+        }
+
+        function clearDisplay() {
+            document.getElementById("display").value = "";
+        }
+
+        function calculate() {
+            try {
+                document.getElementById("display").value =
+                eval(document.getElementById("display").value);
+            } catch {
+                document.getElementById("display").value = "Error";
+            }
+        }
+    </script>
+
+</body>
+</html>

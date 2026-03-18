@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+            background-color: #f0fff0;
+        }
+
+        h2 {
+            color: darkgreen;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: teal;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #msg {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Simple Form Validation</h2>
+
+    <form onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Enter your name"><br>
+        <input type="email" id="email" placeholder="Enter your email"><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="msg"></p>
+
+    <script>
+        function validateForm()
+        {
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+
+            if(name == "")
+            {
+                document.getElementById("msg").innerHTML = "Name cannot be empty";
+                document.getElementById("msg").className = "error";
+                return false;
+            }
+
+            if(email == "")
+            {
+                document.getElementById("msg").innerHTML = "Email cannot be empty";
+                document.getElementById("msg").className = "error";
+                return false;
+            }
+
+            document.getElementById("msg").innerHTML = "Form submitted successfully";
+            document.getElementById("msg").className = "success";
+            return true;
+        }
+    </script>
+
+</body>
+</html>

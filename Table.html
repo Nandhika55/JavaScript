@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiplication Table</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f0f8ff;
+            text-align: center;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        input {
+            padding: 8px;
+            border: 2px solid #3498db;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #2ecc71;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #e74c3c;
+            background-color: #ffffff;
+            display: inline-block;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+    </style>
+
+    <script>
+        function printTable()
+        {
+            var num = document.getElementById("num").value;
+            var result = "";
+
+            for(var i = 1; i <= 10; i++)
+            {
+                result += num + " x " + i + " = " + (num*i) + "<br>";
+            }
+
+            document.getElementById("result").innerHTML = result;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Multiplication Table</h2>
+
+    <label>Enter a number:</label><br><br>
+    <input type="number" id="num"><br><br>
+
+    <button onclick="printTable()">Print Table</button>
+
+    <div id="result"></div>
+
+</body>
+</html>

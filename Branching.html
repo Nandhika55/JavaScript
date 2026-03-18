@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result Checker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Check Your Result</h2>
+
+    <input type="number" id="marks" placeholder="Enter your marks">
+    <br><br>
+
+    <button onclick="checkResult()">Check Result</button>
+
+    <p id="result"></p>
+
+    <script>
+        function checkResult()
+        {
+            var marks = document.getElementById("marks").value;
+
+            if(marks >= 50)
+            {
+                document.getElementById("result").innerHTML = "You Passed";
+                document.getElementById("result").style.color = "green";
+            }
+            else
+            {
+                document.getElementById("result").innerHTML = "You Failed";
+                document.getElementById("result").style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
